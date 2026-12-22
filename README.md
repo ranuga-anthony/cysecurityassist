@@ -8,9 +8,9 @@
 ![Gradio](https://img.shields.io/badge/Gradio-Interface-F97316?logo=gradio&logoColor=white)
 ![FastAPI](https://img.shields.io/badge/FastAPI-Deployment-009688?logo=fastapi&logoColor=white)
 
-[V1 chatbot (restricted access)](https://ranuga-anthony-cysecurityassist.hf.space/chat/) · [V1 evaluation dashboard (restricted access)](https://ranuga-anthony-cysecurityassist.hf.space/evaluation/) · [V1 Hugging Face Space (private)](https://huggingface.co/spaces/ranuga-anthony/cysecurityassist)
+[Live V2 chatbot (login required)](https://ranuga-anthony-cysecurityassist-v2.hf.space/chat/) · [V2 evaluation dashboard (login required)](https://ranuga-anthony-cysecurityassist-v2.hf.space/evaluation/) · [Hugging Face Space](https://huggingface.co/spaces/ranuga-anthony/cysecurityassist-v2)
 
-> **Project status (22 December 2026):** V2 has been implemented and evaluated locally. This repository is a clean V2 snapshot, separated from the original private development repository and its Git history. The existing private Hugging Face Space hosts the earlier V1 prototype; a separate V2 deployment is planned and has not yet been verified. Recorded V2 benchmarks and screenshots are included below.
+> **Project status (22 December 2026):** V2 has been implemented, evaluated locally and deployed on Hugging Face Spaces. This public repository is a clean V2 snapshot, separated from the original private development repository and its Git history. The hosted chatbot has been smoke-tested and the evaluation dashboard verified to load. Both live interfaces require separate login credentials; contact the author for demo access. Recorded V2 benchmarks and screenshots are included below.
 
 ## Overview
 
@@ -47,7 +47,7 @@ These are single-run local benchmarks recorded on 22 December 2026, using 136 re
 - Prompt-based grounding and an explicit insufficient-evidence response for unsupported questions.
 - Retrieval and answer-quality evaluation using a 150-question JSONL test dataset.
 - Interactive evaluation dashboard with active-mode identification, category-wise charts, and separate V1 historical and V2 benchmark sections.
-- Separate chatbot and evaluation interfaces; the earlier hosted prototype serves both through a shared FastAPI application on Hugging Face Spaces.
+- Separate chatbot and evaluation interfaces served through a shared FastAPI application on Hugging Face Spaces.
 
 
 ## Application showcase — V2 local evaluation
@@ -241,11 +241,11 @@ cysecurityassist/
 └── README.md
 ```
 
-The generated `vectordb/` directory and local `.env` file are excluded from the current Git tracking. Cloud-specific mounting and deployment configuration are maintained in the separate [Hugging Face Space repository](https://huggingface.co/spaces/ranuga-anthony/cysecurityassist/tree/main).
+The generated `vectordb/` directory and local `.env` file are excluded from the current Git tracking. Cloud-specific mounting and deployment configuration are maintained in the separate [Hugging Face Space repository](https://huggingface.co/spaces/ranuga-anthony/cysecurityassist-v2/tree/main).
 
 ## Running locally
 
-These instructions target the clean V2 repository on `main`. The original development repository remains private. Use an authorized clone while the new repository is private, or your existing clean V2 checkout.
+These instructions target the public clean V2 repository on `main`. The original development repository remains private. Use a fresh clone or your existing clean V2 checkout.
 
 ### Prerequisites
 
@@ -330,7 +330,7 @@ flowchart TD
     E --> G[OpenAI API]
 ```
 
-The existing V1 deployment initializes a shared vector store on startup. The two interfaces use separately configured authentication credentials, and sensitive values are supplied through Hugging Face Space secrets rather than hard-coded in the application. The Space remains private. The V1 chatbot was tested in the hosted environment and its evaluation interface was verified to load. The V2 benchmarks above are from local runs; V2 has not yet been deployed. The clean V2 snapshot excludes the original V1 Git history. A new V2 deployment must be verified separately, with access restrictions and API expenditure controls in place before sharing live endpoints.
+The V2 deployment initializes a shared vector store on startup. The two interfaces use separately configured authentication credentials, and sensitive values are supplied through Hugging Face Space secrets rather than hard-coded in the application. The Space is public, but both live interfaces require login. The V2 chatbot was smoke-tested in the hosted environment and the evaluation interface was verified to load; the full hosted evaluations have not been rerun. The V2 benchmarks above are from local runs. The clean V2 snapshot excludes the original V1 Git history. Live chat and evaluation requests incur API costs; access credentials are shared privately on request, and application-level usage caps are not currently implemented.
 
 ## Limitations and Future Directions
 
